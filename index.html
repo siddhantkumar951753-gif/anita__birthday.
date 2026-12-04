@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anita ❤️</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ min-height:100vh;
+ font-family:'Trebuchet MS',Arial,sans-serif;
+ text-align:center;
+ color:#603653;
+ overflow-x:hidden;
+ transition:background .8s ease;
+}
+body.p1{background:linear-gradient(135deg,#fbd3e9,#c9c3ff,#fce4f1)}
+body.p2{background:linear-gradient(135deg,#ffb6d2,#ffe4aa,#ffc9e5)}
+body.p3{background:linear-gradient(135deg,#f9d5e5,#fff0f5,#eac9f5)}
+body.p4{background:linear-gradient(135deg,#d9c4ff,#f7c5e8,#c9dfff)}
+body.p5{background:linear-gradient(135deg,#ffcadb,#f9c8c8,#ffdfa9)}
+body.p6{background:linear-gradient(135deg,#f9a9c8,#e7a9dd,#ffe3b7)}
+body.p7{background:radial-gradient(circle at top,#583c83,#211737 80%);color:white}
+body.p8{background:linear-gradient(135deg,#f6c4dd,#fbe0ec,#e8caff)}
+body.p9{background:linear-gradient(135deg,#f7c3dc,#f9e2ee,#e9c9ff)}
+body.p10{background:linear-gradient(135deg,#fbd0e2,#e7d4ff,#ffe4c9)}
+body.response{background:linear-gradient(135deg,#fff0f5,#f5d9eb,#e7dcff)}
+
+.screen{
+ display:none;
+ min-height:100vh;
+ padding:25px 16px;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ animation:fade .7s ease;
+}
+.screen.active{display:flex}
+.card{
+ width:100%;
+ max-width:440px;
+ padding:30px 21px;
+ border:1px solid rgba(255,255,255,.9);
+ border-radius:27px;
+ background:rgba(255,255,255,.84);
+ box-shadow:0 15px 45px rgba(100,50,100,.17);
+ position:relative;
+ z-index:2;
+}
+h1{font-size:2rem;color:#d34e8c;margin:10px 0}
+h2{color:#c15a91}
+p{font-size:1.04rem;line-height:1.75}
+.emoji{font-size:65px;margin:8px}
+button{
+ border:0;
+ border-radius:30px;
+ padding:14px 22px;
+ margin:8px 4px;
+ background:linear-gradient(90deg,#ec76a8,#ad7be5);
+ color:white;
+ font-size:1rem;
+ font-weight:bold;
+ cursor:pointer;
+ box-shadow:0 5px 15px #bd78a555;
+}
+button:active{transform:scale(.96)}
+.secondary{
+ background:white;
+ color:#bd5b91;
+ border:1px solid #e9a8c8;
+}
+.small{font-size:.84rem;color:#956c8c}
+.code{
+ display:inline-block;
+ padding:12px 16px;
+ background:#fff0f6;
+ color:#b43e7b;
+ border:1px dashed #d66a9e;
+ border-radius:12px;
+ font-weight:bold;
+ letter-spacing:1px;
+ margin:12px;
+}
+.proposalCard h1{color:#ec8fca}
+.proposalCard h2{color:#d990d5}
+.proposalCard p{color:#603b58}
+.float{
+ position:fixed;
+ bottom:-35px;
+ font-size:23px;
+ animation:rise 8s linear forwards;
+ pointer-events:none;
+ z-index:1;
+}
+@keyframes fade{
+ from{opacity:0;transform:translateY(14px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+@media(max-width:360px){
+ h1{font-size:1.7rem}
+ .card{padding:25px 16px}
+ button{font-size:.92rem;padding:12px 17px}
+}
+</style>
+</head>
+
+<body class="p1">
+
+<!-- PAGE 1: WELCOME -->
+<section class="screen active" id="page1">
+ <div class="card">
+  <div class="emoji">🎁✨</div>
+  <h1>Hey Anita! 💗</h1>
+  <p>Someone has planned a little surprise just for you...</p>
+  <p>Are you ready to open it? 🥹</p>
+  <button onclick="go(2)">Open Your Surprise 💌</button>
+ </div>
+</section>
+
+<!-- PAGE 2: BIRTHDAY -->
+<section class="screen" id="page2">
+ <div class="card">
+  <div class="emoji">🎂🎈🥳</div>
+  <h1>Happy Birthday Anita!</h1>
+  <h2>6 December 💕</h2>
+  <p>Today is all about you!</p>
+  <p>May your life always be filled with happiness, laughter, beautiful memories and endless reasons to smile.</p>
+  <p>Keep shining, birthday girl! 🌸</p>
+  <button onclick="go(3)">Read a Little Note 💌</button>
+ </div>
+</section>
+
+<!-- PAGE 3: LETTER -->
+<section class="screen" id="page3">
+ <div class="card">
+  <div class="emoji">💌🌷</div>
+  <h1>A Little Birthday Note</h1>
+  <p>
+   Anita, I hope your special day is as lovely as your smile.
+   May every new day bring you something beautiful.
+   <br><br>
+   Keep smiling, keep growing and never stop being yourself.
+   You deserve all the happiness in the world. 💗
+  </p>
+  <button onclick="go(4)">One More Surprise 🎀</button>
+ </div>
+</section>
+
+<!-- PAGE 4: GIFT -->
+<section class="screen" id="page4">
+ <div class="card">
+  <div class="emoji" id="giftEmoji">🎁</div>
+  <h1>A Gift For You!</h1>
+  <p id="giftText">There is a little surprise waiting inside this gift box.</p>
+  <button id="giftButton" onclick="openGift()">Open Gift 🎀</button>
+  <button id="giftNext" style="display:none" onclick="go(5)">Continue 💗</button>
+ </div>
+</section>
+
+<!-- PAGE 5: MEMORIES -->
+<section class="screen" id="page5">
+ <div class="card">
+  <div class="emoji">🌅🌸✨</div>
+  <h1>Birthday Memories</h1>
+  <p>
+   May all your dreams come true.
+   May you find happiness in little things,
+   laughter in every moment and love in every corner of life.
+   <br><br>
+   Keep making beautiful memories, Anita! 💕
+  </p>
+  <button onclick="go(6)">Continue 💗</button>
+ </div>
+</section>
+
+<!-- PAGE 6: BIRTHDAY FINALE -->
+<section class="screen" id="page6">
+ <div class="card">
+  <div class="emoji">🎆🎂🎉</div>
+  <h1>Once Again, Happy Birthday!</h1>
+  <p>
+   I hope this little surprise made you smile.
+   Have an amazing year ahead, Anita!
+   <br><br>
+   Keep shining and stay happy. ❤️
+  </p>
+  <button onclick="go(7)">One Last Thing... 💌</button>
+ </div>
+</section>
+
+<!-- PAGE 7: PROPOSAL -->
+<section class="screen" id="page7">
+ <div class="card proposalCard">
+  <div class="emoji">💖🌌</div>
+  <h1>Anita, Ek Baat Kahoon?</h1>
+  <p>
+   Birthday wishes toh bahut de di...
+   lekin ek baat dil mein kaafi time se thi.
+   <br><br>
+   Tumse baat karna, tumhari smile aur tumhara saath mujhe achha lagta hai.
+   <br><br>
+   Main tumhe sirf ek friend se zyada pasand karta hoon.
+   <br><br>
+   <b>Would you like to be someone special in my life? ❤️</b>
+  </p>
+
+  <button onclick="accept()">I Love You Too ❤️</button>
+  <button class="secondary" onclick="time()">I Need Time 💭</button>
+  <button class="secondary" onclick="reject()">No 🙂</button>
+
+  <div id="proposalResponse" style="display:none;background:#fff0f6;color:#75445f;padding:15px;border-radius:18px;margin-top:15px">
+   <h2 id="responseTitle">Thank You</h2>
+   <p id="responseText"></p>
+   <b>Your response code:</b>
+   <div class="code" id="responseCode"></div>
+   <button onclick="copyCode()">Copy Code 📋</button>
+   <p class="small">Instagram DM mein ye code Siddhant ko bhej dena.</p>
+   <button class="secondary" onclick="go(6)">Back to Birthday 🎂</button>
+  </div>
+
+  <p class="small" style="color:#765b77">Jo bhi tumhara answer ho, honestly dena. No pressure. 💗</p>
+ </div>
+</section>
+
+<!-- PAGE 8: ACCEPTANCE SURPRISE -->
+<section class="screen" id="page8">
+ <div class="card">
+  <div class="emoji">🥹💖🧸</div>
+  <h1>You Made Me Smile!</h1>
+  <h2>I'm So Happy!</h2>
+  <p>
+   Sach mein Anita? 🥹❤️
+   <br><br>
+   Tumhara answer mere liye bahut special hai.
+   I am really happy!
+  </p>
+  <p>Ye moment mere liye unforgettable hai. 💕</p>
+  <button onclick="go(9)">Next Surprise ❤️</button>
+ </div>
+</section>
+
+<!-- PAGE 9: BIG THANK YOU -->
+<section class="screen" id="page9">
+ <div class="card">
+  <div class="emoji">🥹💗🌹</div>
+  <h1 style="font-size:2.3rem">THANK YOU ANITA!</h1>
+  <h2>You Made My Day Unforgettable!</h2>
+  <p>
+   I don't know how to express how happy I am right now.
+   <br><br>
+   Thank you for accepting my feelings and giving me this beautiful moment.
+   <br><br>
+   I promise to respect you, understand you and always try to make you smile.
+   <br><br>
+   This moment will always be special for me.
+  </p>
+  <h2>Thank You So Much! ❤️</h2>
+  <p><b>With lots of happiness,</b><br>— Siddhant 💕</p>
+  <button onclick="go(10)">One More Surprise 💝</button>
+ </div>
+</section>
+
+<!-- PAGE 10: OUR BEGINNING -->
+<section class="screen" id="page10">
+ <div class="card">
+  <div class="emoji">💞🌙✨</div>
+  <h1>Our Beautiful Beginning</h1>
+  <h2>Here's to Us! ❤️</h2>
+  <p>
+   I don't want everything to be perfect.
+   I just want us to be honest, happy and comfortable with each other.
+   <br><br>
+   Let's take things one step at a time and create our own beautiful memories.
+   <br><br>
+   You are special. Never forget that. ❤️
+  </p>
+  <h1>I Love You, Anita! 💗</h1>
+  <p>— Siddhant</p>
+  <button onclick="showAcceptCode()">Share Your Answer on Instagram 💌</button>
+ </div>
+</section>
+
+<script>
+let currentCode = "";
+
+function go(number){
+ document.querySelectorAll(".screen").forEach(s=>{
+  s.classList.remove("active");
+ });
+ document.getElementById("page"+number).classList.add("active");
+ document.body.className="p"+number;
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function openGift(){
+ document.getElementById("giftEmoji").textContent="💝✨";
+ document.getElementById("giftText").innerHTML=
+ "Surprise! 🎉<br><br>May every day bring you happiness, little adventures and countless smiles. 🌸";
+ document.getElementById("giftButton").style.display="none";
+ document.getElementById("giftNext").style.display="inline-block";
+}
+
+function accept(){
+ currentCode="ANITA-YES-06";
+ go(8);
+ celebrate();
+}
+
+function showAcceptCode(){
+ alert("Your response code: ANITA-YES-06\nSend it to Siddhant on Instagram DM ❤️");
+}
+
+function showResponse(title,message,code){
+ document.getElementById("responseTitle").textContent=title;
+ document.getElementById("responseText").textContent=message;
+ document.getElementById("responseCode").textContent=code;
+ currentCode=code;
+ document.getElementById("proposalResponse").style.display="block";
+ document.getElementById("proposalResponse").scrollIntoView({
+  behavior:"smooth",block:"center"
+ });
+ document.body.className="response";
+}
+
+function time(){
+ showResponse(
+  "Take Your Time 💗",
+  "Bilkul, koi jaldi nahi hai. Take your time. Tumhara comfort aur happiness important hai. ❤️",
+  "ANITA-TIME-06"
+ );
+}
+
+function reject(){
+ showResponse(
+  "Thank You for Being Honest 🌷",
+  "It is completely okay. I respect your feelings. I hope tumhara birthday bahut special ho. Keep smiling! ❤️",
+  "ANITA-NO-06"
+ );
+}
+
+function copyCode(){
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(currentCode).then(()=>{
+   alert("Code copied! Ab Instagram DM mein bhej do ❤️");
+  }).catch(()=>{
+   alert("Your code is: "+currentCode);
+  });
+ }else{
+  alert("Your code is: "+currentCode);
+ }
+}
+
+function celebrate(){
+ for(let i=0;i<40;i++){
+  let el=document.createElement("div");
+  el.className="float";
+  el.textContent=["💗","✨","💕","🌸","❤️"][Math.floor(Math.random()*5)];
+  el.style.left=Math.random()*100+"vw";
+  document.body.appendChild(el);
+  setTimeout(()=>el.remove(),8000);
+ }
+}
+
+setInterval(()=>{
+ let el=document.createElement("div");
+ el.className="float";
+ el.textContent=["💗","💕","✨","🌸"][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+"vw";
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),8000);
+},1200);
+</script>
+</body>
+</html>
